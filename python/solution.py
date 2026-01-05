@@ -16,7 +16,11 @@ def pageCount(n: int, p: int) -> int:
         int: Minimum number of page turns required
     """
     # TODO: Implement the logic
-    pass
+    if p < n/2:
+        return (p // 2) 
+    else:
+        return (n // 2) - (p // 2)
+    
 
 
 def pageCountMultiple(n: int, targets: list[int]) -> list[int]:
@@ -32,4 +36,6 @@ def pageCountMultiple(n: int, targets: list[int]) -> list[int]:
         list[int]: List of minimum page turns for each target page
     """
     # TODO: Implement the logic
-    pass
+    return [pageCount(n, p) for p in targets]
+    
+
