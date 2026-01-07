@@ -1,35 +1,29 @@
-# solution.py
+"""
+Page Count - Drawing Book
+
+Solution simple sans simulation.
+
+"""
+
+
 
 def pageCount(n: int, p: int) -> int:
-    """
-    Calculate the minimum number of pages to turn to reach page `p`
-    in a book with `n` pages.
+    # Nombre de tours depuis le début
+    tours_debut = p // 2
 
-    You can start turning pages from the front or the back.
-    Each page turn flips exactly one sheet (2 pages if possible).
+    # Nombre de tours depuis la fin
+    tours_fin = (n - p) // 2
 
-    Args:
-        n (int): Total number of pages in the book
-        p (int): Target page number
+    return min(tours_debut, tours_fin)
 
-    Returns:
-        int: Minimum number of page turns required
-    """
-    # TODO: Implement the logic
-    pass
 
 
 def pageCountMultiple(n: int, targets: list[int]) -> list[int]:
-    """
-    Calculate the minimum number of pages to turn for multiple target pages
-    in a book with `n` pages.
+    resultats = []
 
-    Args:
-        n (int): Total number of pages in the book
-        targets (list[int]): List of target pages
+    for page in targets:
+        tours_debut = page // 2
+        tours_fin = (n - page) // 2
+        resultats.append(min(tours_debut, tours_fin))
 
-    Returns:
-        list[int]: List of minimum page turns for each target page
-    """
-    # TODO: Implement the logic
-    pass
+    return resultats
